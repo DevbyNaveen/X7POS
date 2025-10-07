@@ -73,12 +73,12 @@ async def lifespan(app: FastAPI):
 # Create FastAPI app
 app = FastAPI(
     title="Xseven POS Microservice",
-    description="Enterprise-grade Point of Sale system for small to medium businesses",
+    description="Enterprise-grade Point of Sale system for SMBs",
     version=SERVICE_VERSION,
     lifespan=lifespan,
-    docs_url="/api/v1/pos/docs",
-    redoc_url="/api/v1/pos/redoc",
-    openapi_url="/api/v1/pos/openapi.json"
+    docs_url="/docs",  # Explicitly enable Swagger UI at /docs
+    redoc_url="/redoc",  # Enable ReDoc at /redoc
+    openapi_url="/openapi.json"  # Enable OpenAPI schema at /openapi.json
 )
 
 # Configure CORS
